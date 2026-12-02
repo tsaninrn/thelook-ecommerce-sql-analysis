@@ -218,31 +218,39 @@ Analyze the average retail price and product cost across different product categ
 ### Analysis Limitation
 This analysis uses average product-level retail prices and costs. It does not account for sales volume, discounts, returns, or actual transaction revenue.
 
-05. Product Price Difference
-Objective
+## 05. Product Price Difference
+
+### Objective
 Calculate the average difference between retail price and product cost for each category.
-Key Findings
-Highest Average Price Difference
-Category	Average Retail Price	Average Cost	Average Difference
-Outerwear & Coats	146.02	64.98	81.04
-Suits & Sport Coats	126.56	50.80	75.76
-Blazers & Jackets	92.60	35.11	57.48
-Dresses	84.20	37.93	46.27
-Suits	116.16	70.18	45.98
-Lowest Average Price Difference
-Category	Average Retail Price	Average Cost	Average Difference
-Socks	20.42	12.32	8.10
-Socks & Hosiery	16.76	6.74	10.02
-Leggings	27.15	16.28	10.87
-Underwear	27.16	12.77	14.38
-Intimates	33.71	17.92	15.78
-Business Insights
-•	Outerwear & Coats has the largest average price difference at 81.04.
-•	Suits & Sport Coats ranks second with an average difference of 75.76.
-•	Socks has the smallest average price difference at 8.10.
-•	A high retail price does not always result in the largest price difference.
-•	Categories with larger price differences may deserve further analysis to understand their contribution to overall profitability.
-Analysis Limitation
+
+### Key Findings
+
+**Highest Average Price Difference**
+
+| Category | Average Retail Price | Average Cost | Average Difference |
+|---|---:|---:|---:|
+| Outerwear & Coats | 146.02 | 64.98 | 81.04 |
+| Suits & Sport Coats | 126.56 | 50.80 | 75.76 |
+| Blazers & Jackets | 92.60 | 35.11 | 57.48 |
+| Dresses | 84.20 | 37.93 | 46.27 |
+| Suits | 116.16 | 70.18 | 45.98 |
+
+**Lowest Average Price Difference**
+
+| Category | Average Retail Price | Average Cost | Average Difference |
+|---|---:|---:|---:|
+| Socks | 20.42 | 12.32 | 8.10 |
+| Socks & Hosiery | 16.76 | 6.74 | 10.02 |
+| Leggings | 27.15 | 16.28 | 10.87 |
+| Underwear | 27.16 | 12.77 | 14.38 |
+| Intimates | 33.71 | 17.92 | 15.78 |
+
+### Business Insights
+- Outerwear & Coats has the largest average price difference at 81.04.
+- Suits & Sport Coats ranks second with an average difference of 75.76.
+- Socks has the smallest average price difference at 8.10.
+- A high retail price does not always result in the largest price difference.
+- Categories with larger price differences may deserve further analysis to understand their contribution to overall profitability.
+
+### Analysis Limitation
 The price difference is calculated as retail price minus product cost. It represents a product-level price spread, not actual realized profit. It does not account for discounts, sales volume, returns, or operational expenses.
-
-
