@@ -181,6 +181,39 @@ Jeans is the largest category in Men, while Intimates is the largest category in
 
 These findings describe the structure of the product catalog but do not yet measure actual sales performance.
 
-## Next Analysis
+## 04. Product Pricing Analysis
 
-Analyze product retail prices and costs to understand the pricing structure and potential profitability across product categories.
+### Objective
+Analyze the average retail price and product cost across different product categories.
+
+### Key Findings
+
+**Highest Average Retail Price**
+
+| Category | Average Retail Price | Average Cost |
+|---|---:|---:|
+| Outerwear & Coats | 146.02 | 64.98 |
+| Suits & Sport Coats | 126.56 | 50.80 |
+| Suits | 116.16 | 70.18 |
+| Jeans | 97.85 | 52.41 |
+| Blazers & Jackets | 92.60 | 35.11 |
+
+**Lowest Average Retail Price**
+
+| Category | Average Retail Price | Average Cost |
+|---|---:|---:|
+| Socks & Hosiery | 16.76 | 6.74 |
+| Socks | 20.42 | 12.32 |
+| Leggings | 27.15 | 16.28 |
+| Underwear | 27.16 | 12.77 |
+| Intimates | 33.71 | 17.92 |
+
+### Business Insights
+- Outerwear & Coats has the highest average retail price at 146.02.
+- Socks & Hosiery has the lowest average retail price at 16.76.
+- Suits has the highest average product cost at 70.18.
+- Categories with higher retail prices do not necessarily generate higher revenue or profit.
+- The difference between retail price and cost provides an initial view of potential product margin, but actual profitability requires sales and transaction analysis.
+
+### Analysis Limitation
+This analysis uses average product-level retail prices and costs. It does not account for sales volume, discounts, returns, or actual transaction revenue.
