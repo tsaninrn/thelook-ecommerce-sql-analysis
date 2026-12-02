@@ -55,3 +55,20 @@ SELECT
 FROM total_produk
 ORDER BY jumlah_produk DESC;
 
+-- =====================================================
+-- 03. Category Distribution by Department
+-- =====================================================
+
+SELECT
+  department,
+  category,
+  COUNT(id) AS total_produk
+FROM `bigquery-public-data.thelook_ecommerce.products`
+GROUP BY
+  department,
+  category
+ORDER BY
+  department ASC,
+  total_produk DESC;
+
+
