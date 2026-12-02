@@ -254,7 +254,8 @@ Calculate the average difference between retail price and product cost for each 
 
 ### Analysis Limitation
 The price difference is calculated as retail price minus product cost. It represents a product-level price spread, not actual realized profit. It does not account for discounts, sales volume, returns, or operational expenses.
-## 04. Brand Distribution Analysis
+
+## 06. Brand Distribution Analysis
 
 ### Objective
 
@@ -296,3 +297,38 @@ Analyze the distribution of products across different brands to understand how t
 ### Conclusion
 
 The product catalog contains a wide variety of brands, with no single brand dominating the overall product distribution. However, product quantity alone does not indicate brand performance. Further sales and revenue analysis is needed to identify the most valuable brands.
+
+## 07. Product Pricing & Margin Risk Analysis
+
+### Objective
+
+Identify products with retail prices lower than their product costs to detect potential pricing risks across product categories.
+
+### Business Questions
+
+1. How many products have retail prices lower than their costs?
+2. Which categories have the highest number of potentially risky products?
+3. What percentage of products in each category have retail prices below costs?
+
+### Key Findings
+
+- The analysis covers **29,120 products** across **26 categories**.
+- No products were found with retail prices lower than their product costs.
+- All 26 categories recorded zero products below cost.
+- The percentage of potentially risky products is **0% across all categories**.
+
+### Business Insights
+
+- Based on the catalog pricing data, all products have retail prices equal to or higher than their recorded costs.
+- No potential below-cost pricing cases were identified in any product category.
+- The findings indicate no apparent pricing risk under the specific condition examined.
+
+### Business Recommendations
+
+- Continue monitoring retail prices and product costs to identify potential pricing discrepancies.
+- Evaluate actual sales transactions, discounts, shipping expenses, and operational costs to obtain a more complete profitability assessment.
+- Conduct further margin analysis to identify categories and products with stronger financial contributions.
+
+### Conclusion
+
+The analysis found no products with retail prices lower than their recorded costs across all 26 categories. Although this indicates no apparent below-cost pricing risk in the product catalog, further analysis is required to evaluate actual profitability.
