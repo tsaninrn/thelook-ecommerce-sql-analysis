@@ -95,6 +95,36 @@ SELECT
 FROM `bigquery-public-data.thelook_ecommerce.products`
 GROUP BY category
 ORDER BY rata_rata_selisih DESC;
+-- =====================================================
+-- 04. Brand Distribution Analysis
+-- =====================================================
+
+WITH brand AS (
+    SELECT
+        brand,
+        COUNT(id) AS jumlah_produk
+    FROM `bigquery-public-data.thelook_ecommerce.products`
+    GROUP BY brand
+),
+
+total AS (
+    SELECT
+        brand,
+        jumlah_produk,
+        SUM(jumlah_produk) OVER() AS jumlah_seluruh_produk
+    FROM brand
+)
+
+SELECT
+    brand,
+    jumlah_produk,
+    jumlah_seluruh_produk,
+    ROUND(
+        SAFE_DIVIDE(jumlah_produk, jumlah_seluruh_produk) * 100,
+        2
+    ) AS persentase_produk
+FROM total
+ORDER BY jumlah_produk DESC;
 
 
 
