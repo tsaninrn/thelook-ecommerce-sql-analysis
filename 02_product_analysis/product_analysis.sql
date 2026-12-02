@@ -96,7 +96,7 @@ FROM `bigquery-public-data.thelook_ecommerce.products`
 GROUP BY category
 ORDER BY rata_rata_selisih DESC;
 -- =====================================================
--- 04. Brand Distribution Analysis
+-- 06. Brand Distribution Analysis
 -- =====================================================
 
 WITH brand AS (
@@ -125,6 +125,24 @@ SELECT
     ) AS persentase_produk
 FROM total
 ORDER BY jumlah_produk DESC;
+-- =====================================================
+-- 07. Product Pricing & Margin Risk Analysis
+-- =====================================================
+
+SELECT
+    category,
+    COUNT(id) AS total_produk,
+    COUNTIF(retail_price < cost) AS produk_di_bawah_biaya,
+    ROUND(
+        SAFE_DIVIDE(
+            COUNTIF(retail_price < cost),
+            COUNT(id)
+        ) * 100,
+        2
+    ) AS persentase_produk_berisiko
+FROM `bigquery-public-data.thelook_ecommerce.products`
+GROUP BY category
+ORDER BY produk_di_bawah_biaya DESC;
 
 
 
