@@ -61,3 +61,64 @@ However, product quantity alone does not indicate customer demand or business pe
 ## Next Analysis
 
 Analyze product distribution by department and compare the product assortment between Men and Women.
+
+# 02. Product Distribution by Department
+
+## Objective
+
+Analyze the distribution of products across the two departments, Men and Women, to understand the composition of the product catalog.
+
+## Dataset
+
+Table: `bigquery-public-data.thelook_ecommerce.products`
+
+Columns:
+- `id`
+- `department`
+
+## Analysis Method
+
+- `COUNT(id)` to calculate the number of products in each department.
+- `SUM() OVER()` to calculate the total number of products.
+- `SAFE_DIVIDE()` to calculate the percentage contribution of each department.
+
+## Query Results
+
+| Department | Total Products | Percentage |
+|---|---:|---:|
+| Women | 15,989 | 54.91% |
+| Men | 13,131 | 45.09% |
+| **Total** | **29,120** | **100%** |
+
+## Key Findings
+
+- Women contains 15,989 products, representing 54.91% of the catalog.
+- Men contains 13,131 products, representing 45.09% of the catalog.
+- Women has 2,858 more products than Men.
+- The product catalog is relatively balanced between the two departments, although Women has a larger assortment.
+
+## Business Insights
+
+1. **Women department dominance:** Women represents the larger share of the product catalog, accounting for approximately 54.91% of all products.
+
+2. **Men department representation:** Men accounts for 45.09% of the catalog, showing that it also has a substantial product assortment.
+
+3. **Catalog balance:** The difference of 2,858 products indicates a moderate assortment gap between the two departments.
+
+4. **Business opportunity:** Management can compare department-level product counts with sales volume and revenue to determine whether the current assortment reflects actual customer demand.
+
+## Business Recommendations
+
+- Evaluate sales performance in both departments before making assortment expansion decisions.
+- Identify categories with high demand but relatively limited product availability.
+- Monitor inventory and product performance to optimize the product assortment.
+
+## Conclusion
+
+The analysis shows that Women has a larger product assortment than Men, with 54.91% compared to 45.09%.
+
+However, product quantity alone cannot determine which department performs better commercially. Further sales and revenue analysis is required.
+
+## Next Analysis
+
+Analyze product category distribution within each department to identify which categories contribute most to the Men and Women product catalogs.
