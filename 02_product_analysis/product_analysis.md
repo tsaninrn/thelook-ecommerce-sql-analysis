@@ -6,8 +6,6 @@
 
 Analyze the distribution of products across different categories in the TheLook E-commerce product catalog.
 
-The analysis aims to identify categories with the highest and lowest number of products and measure each category's contribution to the overall product catalog.
-
 ## Dataset
 
 Table: `bigquery-public-data.thelook_ecommerce.products`
@@ -18,55 +16,36 @@ Columns:
 
 ## Analysis Method
 
-- `COUNT(DISTINCT id)` to calculate the number of unique products in each category.
-- `SUM() OVER()` to calculate the total number of products across all categories.
-- `SAFE_DIVIDE()` to calculate each category's percentage contribution.
-
-Formula:
-
-Percentage Contribution = (Products in Category / Total Products) × 100
+- `COUNT(DISTINCT id)` to calculate unique products in each category.
+- `SUM() OVER()` to calculate the total number of products.
+- `SAFE_DIVIDE()` to calculate percentage contribution.
 
 ## Key Findings
 
-- Total products analyzed: 29,120.
-- Total categories identified: 26.
-- Intimates has the largest product catalog, with 2,363 products (8.11%).
-- Clothing Sets has the smallest product catalog, with 37 products (0.13%).
-- Product distribution is spread across multiple categories.
+- Total products: 29,120.
+- Total categories: 26.
+- Intimates has the largest catalog, with 2,363 products (8.11%).
+- Clothing Sets has the smallest catalog, with 37 products (0.13%).
 
 ## Business Insights
 
-1. **Largest product category:** Intimates represents the largest category in the catalog, contributing approximately 8.11% of all products.
+Intimates represents the largest product category, while Clothing Sets has the smallest assortment.
 
-2. **Smallest product category:** Clothing Sets has only 37 products, representing approximately 0.13% of the catalog.
+Product distribution is spread across multiple categories, with no single category dominating the entire catalog.
 
-3. **Catalog distribution:** No single category accounts for a dominant share of the entire catalog. Products are distributed across 26 categories.
-
-4. **Product assortment opportunity:** Categories with relatively small catalogs may warrant further investigation to understand whether their limited assortment is intentional or represents an opportunity for catalog expansion.
-
-## Business Recommendations
-
-- Evaluate sales performance in the Intimates category to determine whether its large assortment translates into strong sales.
-- Investigate the Clothing Sets category to understand its limited product assortment.
-- Compare product counts with transaction volume and revenue before making decisions about product expansion or reduction.
+However, a large product assortment does not necessarily indicate strong customer demand or sales performance.
 
 ## Conclusion
 
-The analysis identified 29,120 products across 26 categories.
+The product catalog contains 29,120 products across 26 categories. Further transaction analysis is needed to evaluate actual category performance.
 
-Intimates has the largest product assortment, while Clothing Sets has the smallest.
-
-However, product quantity alone does not indicate customer demand or business performance. Further analysis of sales, revenue, and product profitability is needed to evaluate category performance.
-
-## Next Analysis
-
-Analyze product distribution by department and compare the product assortment between Men and Women.
+---
 
 # 02. Product Distribution by Department
 
 ## Objective
 
-Analyze the distribution of products across the two departments, Men and Women, to understand the composition of the product catalog.
+Analyze the distribution of products between the Men and Women departments.
 
 ## Dataset
 
@@ -75,12 +54,6 @@ Table: `bigquery-public-data.thelook_ecommerce.products`
 Columns:
 - `id`
 - `department`
-
-## Analysis Method
-
-- `COUNT(id)` to calculate the number of products in each department.
-- `SUM() OVER()` to calculate the total number of products.
-- `SAFE_DIVIDE()` to calculate the percentage contribution of each department.
 
 ## Query Results
 
@@ -92,33 +65,122 @@ Columns:
 
 ## Key Findings
 
-- Women contains 15,989 products, representing 54.91% of the catalog.
-- Men contains 13,131 products, representing 45.09% of the catalog.
+- Women contains 15,989 products (54.91%).
+- Men contains 13,131 products (45.09%).
 - Women has 2,858 more products than Men.
-- The product catalog is relatively balanced between the two departments, although Women has a larger assortment.
 
 ## Business Insights
 
-1. **Women department dominance:** Women represents the larger share of the product catalog, accounting for approximately 54.91% of all products.
+Women has a larger product assortment than Men. However, both departments represent substantial portions of the catalog.
 
-2. **Men department representation:** Men accounts for 45.09% of the catalog, showing that it also has a substantial product assortment.
-
-3. **Catalog balance:** The difference of 2,858 products indicates a moderate assortment gap between the two departments.
-
-4. **Business opportunity:** Management can compare department-level product counts with sales volume and revenue to determine whether the current assortment reflects actual customer demand.
+The difference in product quantity does not necessarily mean Women generates higher sales or revenue.
 
 ## Business Recommendations
 
-- Evaluate sales performance in both departments before making assortment expansion decisions.
-- Identify categories with high demand but relatively limited product availability.
-- Monitor inventory and product performance to optimize the product assortment.
+Compare product assortment with sales volume and revenue to determine whether the current catalog distribution reflects actual customer demand.
 
 ## Conclusion
 
-The analysis shows that Women has a larger product assortment than Men, with 54.91% compared to 45.09%.
+Women represents 54.91% of the catalog, while Men represents 45.09%. Further sales analysis is required to evaluate commercial performance.
 
-However, product quantity alone cannot determine which department performs better commercially. Further sales and revenue analysis is required.
+---
+
+# 03. Category Distribution by Department
+
+## Objective
+
+Analyze product distribution based on the combination of department and category to understand the differences in product assortment between Men and Women.
+
+## Dataset
+
+Table: `bigquery-public-data.thelook_ecommerce.products`
+
+Columns:
+- `id`
+- `department`
+- `category`
+
+## Analysis Method
+
+- `COUNT(id)` to calculate the number of products.
+- `GROUP BY department, category` to group products by department and category.
+- `ORDER BY` to sort departments and product counts.
+
+## Query Results
+
+| Department | Category | Total Products |
+|---|---|---:|
+| Men | Jeans | 1,117 |
+| Men | Underwear | 1,088 |
+| Men | Tops & Tees | 1,084 |
+| Men | Pants | 1,041 |
+| Men | Sweaters | 999 |
+| Men | Fashion Hoodies & Sweatshirts | 971 |
+| Men | Sleep & Lounge | 941 |
+| Men | Shorts | 939 |
+| Men | Swim | 906 |
+| Men | Socks | 905 |
+| Men | Outerwear & Coats | 828 |
+| Men | Accessories | 820 |
+| Men | Active | 753 |
+| Men | Suits & Sport Coats | 739 |
+| Women | Intimates | 2,363 |
+| Women | Dresses | 955 |
+| Women | Maternity | 898 |
+| Women | Fashion Hoodies & Sweatshirts | 895 |
+| Women | Swim | 892 |
+| Women | Jeans | 882 |
+| Women | Sleep & Lounge | 830 |
+| Women | Shorts | 826 |
+| Women | Tops & Tees | 784 |
+| Women | Plus | 758 |
+| Women | Accessories | 739 |
+| Women | Sweaters | 738 |
+| Women | Active | 679 |
+| Women | Socks & Hosiery | 666 |
+| Women | Pants & Capris | 613 |
+| Women | Outerwear & Coats | 592 |
+| Women | Leggings | 564 |
+| Women | Blazers & Jackets | 561 |
+| Women | Skirts | 367 |
+| Women | Suits | 188 |
+| Women | Jumpsuits & Rompers | 162 |
+| Women | Clothing Sets | 37 |
+
+## Key Findings
+
+- The Men department contains 14 category combinations.
+- The Women department contains 22 category combinations.
+- Jeans is the largest category in Men, with 1,117 products.
+- Intimates is the largest category in Women, with 2,363 products.
+- Underwear and Tops & Tees are also among the largest Men categories.
+- Dresses and Maternity are among the largest Women categories.
+
+## Business Insights
+
+1. **Men category distribution:** Jeans, Underwear, and Tops & Tees have relatively similar product counts, suggesting a more evenly distributed assortment among the leading categories.
+
+2. **Women category concentration:** Intimates has a significantly larger assortment than other Women categories, with 2,363 products compared with 955 Dresses products.
+
+3. **Department assortment differences:** The two departments have different category compositions. Some category names appear in only one department, such as Intimates in Women and Suits & Sport Coats in Men.
+
+4. **Assortment evaluation:** These differences provide a starting point for investigating whether each department's product assortment is aligned with customer demand.
+
+## Business Recommendations
+
+- Evaluate the sales performance of leading categories in each department.
+- Investigate why Intimates has a substantially larger assortment than other Women categories.
+- Compare product availability with transaction volume before changing the assortment.
+- Consider analyzing category-level revenue and profit to identify commercially important categories.
+
+## Conclusion
+
+The analysis shows that Men and Women have different product category compositions.
+
+Jeans is the largest category in Men, while Intimates is the largest category in Women.
+
+These findings describe the structure of the product catalog but do not yet measure actual sales performance.
 
 ## Next Analysis
 
-Analyze product category distribution within each department to identify which categories contribute most to the Men and Women product catalogs.
+Analyze product retail prices and costs to understand the pricing structure and potential profitability across product categories.
