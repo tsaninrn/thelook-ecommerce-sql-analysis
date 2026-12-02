@@ -27,3 +27,31 @@ SELECT
         AS persentase_produk
 FROM total
 ORDER BY total_produk DESC;
+
+-- =====================================================
+-- 02. Product Distribution by Department
+-- =====================================================
+
+WITH data_department AS (
+  SELECT
+    department,
+    COUNT(id) AS jumlah_produk
+  FROM `bigquery-public-data.thelook_ecommerce.products`
+  GROUP BY department
+),
+
+total_produk AS (
+  SELECT
+    *,
+    SUM(jumlah_produk) OVER() AS jumlah_seluruh_produk
+  FROM data_department
+)
+
+SELECT
+  department,
+  jumlah_produk,
+  SAFE_DIVIDE(jumlah_produk, jumlah_seluruh_produk) * 100
+    AS persentase_produk
+FROM total_produk
+ORDER BY jumlah_produk DESC;
+
