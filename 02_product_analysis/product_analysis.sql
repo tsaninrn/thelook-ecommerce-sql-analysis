@@ -83,5 +83,18 @@ FROM `bigquery-public-data.thelook_ecommerce.products`
 GROUP BY category
 ORDER BY rata_rata_harga_jual DESC;
 
+-- =====================================================
+-- 05. Product Price Difference
+-- =====================================================
+
+SELECT
+    category,
+    ROUND(AVG(retail_price), 2) AS rata_rata_harga_jual,
+    ROUND(AVG(cost), 2) AS rata_rata_biaya,
+    ROUND(AVG(retail_price - cost), 2) AS rata_rata_selisih
+FROM `bigquery-public-data.thelook_ecommerce.products`
+GROUP BY category
+ORDER BY rata_rata_selisih DESC;
+
 
 
