@@ -254,3 +254,45 @@ Calculate the average difference between retail price and product cost for each 
 
 ### Analysis Limitation
 The price difference is calculated as retail price minus product cost. It represents a product-level price spread, not actual realized profit. It does not account for discounts, sales volume, returns, or operational expenses.
+## 04. Brand Distribution Analysis
+
+### Objective
+
+Analyze the distribution of products across different brands to understand how the product catalog is distributed by brand.
+
+### Business Questions
+
+1. How many products are available for each brand?
+2. Which brands have the largest and smallest product counts?
+3. What percentage of the total product catalog does each brand represent?
+
+### Key Findings
+
+- The dataset contains **29,120 products**.
+- There are **2,757 brand entries** in the analysis.
+- The five brands with the largest product counts are:
+
+| Brand | Number of Products | Percentage |
+|---|---:|---:|
+| Allegra K | 1,034 | 3.55% |
+| Calvin Klein | 497 | 1.71% |
+| Carhartt | 388 | 1.33% |
+| Hanes | 308 | 1.06% |
+| Volcom | 292 | 1.00% |
+
+### Business Insights
+
+- Allegra K has the largest product catalog, with 1,034 products.
+- Its product count is more than twice that of Calvin Klein, which has 497 products.
+- Despite ranking first, Allegra K represents only 3.55% of the total product catalog.
+- Product distribution is spread across many brands rather than being dominated by a single brand.
+
+### Business Recommendations
+
+- Review product performance by brand to identify which brands contribute most to sales and revenue.
+- Evaluate whether brands with large product catalogs also generate strong sales.
+- Use brand-level performance to support future merchandising and inventory decisions.
+
+### Conclusion
+
+The product catalog contains a wide variety of brands, with no single brand dominating the overall product distribution. However, product quantity alone does not indicate brand performance. Further sales and revenue analysis is needed to identify the most valuable brands.
