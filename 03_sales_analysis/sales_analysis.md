@@ -142,3 +142,52 @@ Sales performance varies considerably across product categories. Outerwear & Coa
 ### Conclusion
 
 The monthly sales trend indicates substantial long-term growth in revenue and transaction volume between 2019 and 2026, despite monthly fluctuations. November 2026 recorded the highest revenue in the analyzed results. Further analysis is needed to understand which product categories and products contribute most to this growth.
+# 04. Sales Performance by Department
+
+## Objective
+
+Compare sales performance between Men and Women departments to identify differences in revenue, sales volume, transaction count, and average selling price.
+
+## Business Questions
+
+1. Which department generates the highest revenue?
+2. Which department has the highest number of items sold?
+3. What is each department's contribution to total revenue?
+4. Does the department with more transactions also generate higher revenue?
+
+## Methodology
+
+- Joined `order_items` and `products` using `product_id` and `id`.
+- Filtered transactions with `Complete` status.
+- Calculated total revenue using `SUM(sale_price)`.
+- Counted items sold using `COUNT(id)`.
+- Counted unique transactions using `COUNT(DISTINCT order_id)`.
+- Calculated average selling price using `AVG(sale_price)`.
+- Calculated revenue contribution as a percentage of total revenue.
+
+## Key Findings
+
+- **Men** generated the highest revenue at 1,446,328.60, contributing 53.58% of total revenue.
+- **Women** generated 1,253,084.93, contributing 46.42%.
+- Men recorded 22,763 items sold, while Women recorded 22,652.
+- Women had slightly more transactions (15,776) than Men (15,722).
+- Men had a higher average selling price per item (63.54) compared to Women (55.32).
+
+## Business Insights
+
+- Men contributes a larger share of total revenue despite having almost the same sales volume as Women.
+- Women records slightly more transactions, but its total revenue remains lower.
+- The difference in average selling price may help explain why Men generates more revenue despite having fewer transactions.
+- Sales volume and transaction count alone do not determine total revenue; average selling price also plays an important role.
+
+## Business Recommendations
+
+- Maintain product availability in the Men department due to its higher revenue contribution.
+- Evaluate pricing and product assortment in the Women department to identify opportunities to improve average selling price.
+- Investigate category-level performance within each department to identify products that contribute most to revenue.
+
+## Conclusion
+
+Men generates a larger share of total revenue than Women, although both departments have nearly equal sales volume. Women records slightly more transactions, while Men has a higher average selling price per item. These findings can support department-level pricing, inventory, and marketing strategies.
+
+**Note:** Revenue values are reported in the dataset's original currency unit. This analysis uses completed item sales and does not represent net profit.
