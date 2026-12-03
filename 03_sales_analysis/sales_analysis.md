@@ -191,3 +191,53 @@ Compare sales performance between Men and Women departments to identify differen
 Men generates a larger share of total revenue than Women, although both departments have nearly equal sales volume. Women records slightly more transactions, while Men has a higher average selling price per item. These findings can support department-level pricing, inventory, and marketing strategies.
 
 **Note:** Revenue values are reported in the dataset's original currency unit. This analysis uses completed item sales and does not represent net profit.
+# 05. Top Selling Products
+
+## Objective
+
+Identify the top 10 best-selling products based on the number of items sold to understand which products have the highest sales volume.
+
+## Business Questions
+
+1. Which products have the highest number of items sold?
+2. How many items were sold for each product?
+3. How much revenue did each product generate?
+4. Do the best-selling products also generate the highest revenue?
+
+## Methodology
+
+- Joined `order_items` and `products` using `product_id` and `id`.
+- Filtered transactions with `Complete` status.
+- Counted sold items using `COUNT(oi.id)`.
+- Calculated product revenue using `SUM(oi.sale_price)`.
+- Grouped results by product ID, name, category, and brand.
+- Sorted by the number of items sold in descending order.
+- Limited the results to the top 10 products.
+
+## Key Findings
+
+- Two products recorded the highest sales volume, with 9 items sold each:
+  - Men's Polo by Ralph Lauren Hooded Sweat Jacket Hoodie Light Blue Heather.
+  - New Lady's Faux Leather Leggings L0613.
+- The other eight products each recorded 8 items sold.
+- **Hanro Men's Plaza Robe** generated the highest revenue among the top 10 products, reaching 2,240.00 despite selling 8 items.
+- New Lady's Faux Leather Leggings generated 170.73 in revenue from 9 items sold.
+
+## Business Insights
+
+- Products with the highest sales volume do not necessarily generate the highest revenue.
+- Differences in selling prices contribute to differences in product revenue.
+- Hanro Men's Plaza Robe demonstrates that a product with fewer units sold can still generate higher revenue.
+- Sales volume and revenue should be evaluated together when identifying important products.
+
+## Business Recommendations
+
+- Monitor stock availability for products with consistently high sales volume.
+- Evaluate product pricing and revenue contribution alongside sales quantity.
+- Use both sales volume and revenue to determine product priorities rather than relying on sales quantity alone.
+
+## Conclusion
+
+The top-selling product analysis identifies products with the highest sales volume. However, the results show that sales quantity alone does not determine revenue performance. Combining sales volume and revenue provides a more complete basis for inventory and merchandising decisions.
+
+**Note:** Revenue values are reported in the dataset's original currency unit. This analysis uses completed item sales and does not represent net profit. Products with tied sales quantities may have different positions depending on the sorting criteria.
