@@ -241,3 +241,52 @@ Identify the top 10 best-selling products based on the number of items sold to u
 The top-selling product analysis identifies products with the highest sales volume. However, the results show that sales quantity alone does not determine revenue performance. Combining sales volume and revenue provides a more complete basis for inventory and merchandising decisions.
 
 **Note:** Revenue values are reported in the dataset's original currency unit. This analysis uses completed item sales and does not represent net profit. Products with tied sales quantities may have different positions depending on the sorting criteria.
+# 06. Revenue Contribution by Product
+
+## Objective
+
+Identify products that generate the highest revenue and measure their contribution to overall sales revenue.
+
+## Business Questions
+
+1. Which products generate the highest revenue?
+2. How much revenue does each product generate?
+3. What percentage does each product contribute to total revenue?
+4. Do products with the highest revenue also have the highest sales volume?
+
+## Methodology
+
+- Joined `order_items` and `products` using `product_id` and `id`.
+- Filtered transactions with `Complete` status.
+- Calculated total product revenue using `SUM(sale_price)`.
+- Counted sold items using `COUNT(oi.id)`.
+- Calculated revenue contribution using the product's revenue divided by total revenue across all products.
+- Sorted products by total revenue in descending order.
+- Limited the results to the top 10 products.
+
+## Key Findings
+
+- **Canada Goose Men's The Chateau Jacket** ranked first, generating 5,705.00 in revenue from 7 items sold, contributing 0.21% of total revenue.
+- **The North Face Women's S-XL Oso Jacket** ranked second, generating 3,612.00 from 4 items sold, contributing 0.13%.
+- Two The North Face Nuptse 2 Jacket products each generated 2,709.00 in revenue.
+- **Hanro Men's Plaza Robe** generated 2,240.00 from 8 items sold, contributing 0.08%.
+
+## Business Insights
+
+- Products with the highest revenue are not necessarily those with the highest sales volume.
+- Canada Goose Men's The Chateau Jacket generated the highest revenue despite selling fewer items than some products in the Top Selling Products analysis.
+- Higher-priced products can contribute significantly to revenue even with relatively low sales volume.
+- The top 10 products individually contribute relatively small percentages of overall revenue, indicating that revenue is distributed across a broader product assortment.
+
+## Business Recommendations
+
+- Monitor inventory availability for high-revenue products to avoid losing potential sales.
+- Evaluate premium products as potential priorities for targeted marketing strategies.
+- Assess product performance using both revenue contribution and sales volume.
+- Avoid relying solely on sales quantity when determining product priorities.
+
+## Conclusion
+
+The analysis identifies Canada Goose Men's The Chateau Jacket as the highest-revenue product among the top 10. The findings demonstrate that revenue performance depends not only on sales volume but also on product selling prices. Combining revenue contribution and sales volume provides a more comprehensive basis for product management and merchandising decisions.
+
+**Note:** Revenue values are reported in the dataset's original currency unit. Contribution percentages are calculated against total revenue from all completed product sales, not just the top 10 products. This analysis does not represent net profit.
