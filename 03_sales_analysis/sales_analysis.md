@@ -90,6 +90,54 @@ Only completed order items (`status = 'Complete'`) were included. The transactio
 - Investigate the factors contributing to the significant revenue increase in November 2026.
 - Use complete monthly periods when evaluating month-over-month performance.
 - Conduct category and product-level analysis to identify the sources of revenue growth.
+- # 03. Sales Performance by Category
+
+## Objective
+
+Analyze sales performance across product categories to identify which categories generate the highest revenue, sell the most items, and contribute most significantly to overall revenue.
+
+## Business Questions
+
+1. Which product categories generate the highest revenue?
+2. Which categories have the highest number of items sold?
+3. How much does each category contribute to total revenue?
+4. Does the category with the highest sales volume also generate the highest revenue?
+
+## Methodology
+
+- Joined `order_items` and `products` using `product_id` and `id`.
+- Filtered transactions with `Complete` status.
+- Calculated total revenue using `SUM(sale_price)`.
+- Counted items sold using `COUNT(id)`.
+- Counted unique transactions using `COUNT(DISTINCT order_id)`.
+- Calculated revenue contribution as the percentage of category revenue against total revenue.
+
+## Key Findings
+
+- **Outerwear & Coats** generated the highest revenue at 343,314.53, contributing 12.72% of total revenue.
+- **Jeans** ranked second with revenue of 318,366.80, contributing 11.79%.
+- **Sweaters** generated 208,216.46 in revenue, contributing 7.71%.
+- **Jeans** recorded the highest sales volume with 3,254 items sold.
+- **Clothing Sets** generated the lowest revenue at 5,356.53, contributing only 0.20%.
+
+## Business Insights
+
+- Outerwear & Coats is the leading category in revenue, making it an important category to monitor when evaluating sales performance.
+- Jeans demonstrates strong sales volume and revenue, indicating substantial customer demand.
+- The category with the highest number of items sold is not necessarily the category generating the highest revenue. This suggests differences in average selling prices across categories.
+- Clothing Sets has a relatively small contribution to total revenue and may require further investigation into product demand and assortment.
+
+## Business Recommendations
+
+- Maintain product availability in high-revenue categories, particularly Outerwear & Coats and Jeans.
+- Evaluate pricing and promotional strategies across categories to understand differences between sales volume and revenue.
+- Investigate low-revenue categories to determine whether the issue is low demand, limited product assortment, or pricing.
+
+## Conclusion
+
+Sales performance varies considerably across product categories. Outerwear & Coats contributes the largest share of revenue, while Jeans leads in the number of items sold. These findings can help management prioritize inventory planning, product assortment, and category-specific sales strategies.
+
+**Note:** Revenue values are reported in the dataset's original currency unit. This analysis uses completed item sales and does not represent net profit.
 
 ### Conclusion
 
