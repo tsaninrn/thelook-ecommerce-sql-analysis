@@ -88,3 +88,16 @@ JOIN bigquery-public-data.thelook_ecommerce.products p
 WHERE oi.status = "Complete"
 GROUP BY p.department
 ORDER BY total_pendapatan DESC;
+-- =====================================================
+-- 05. Top Selling Products
+-- =====================================================
+SELECT p.id, p.name, p.category, p.brand,
+  COUNT(oi.id) AS jumlah_item_terjual,
+  SUM(oi.sale_price) AS total_pendapatan
+FROM bigquery-public-data.thelook_ecommerce.order_items oi
+JOIN bigquery-public-data.thelook_ecommerce.products p
+  ON oi.product_id = p.id
+WHERE oi.status = "Complete"
+GROUP BY p.id, p.name, p.category, p.brand
+ORDER BY jumlah_item_terjual DESC
+LIMIT 10;
