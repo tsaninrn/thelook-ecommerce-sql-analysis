@@ -13,3 +13,45 @@ SELECT
     ) AS rata_rata_nilai_transaksi
 FROM `bigquery-public-data.thelook_ecommerce.order_items`
 WHERE status = 'Complete';
+-- =====================================================
+-- 02. Sales Trend Analysis
+-- =====================================================
+
+WITH transaksi AS (
+    SELECT
+        DATE_TRUNC(DATE(o.created_at), MONTH) AS bulan,
+        SUM(oi.sale_price) AS total_pendapatan,
+        COUNT(DISTINCT oi.order_id) AS total_transaksi
+    FROM `bigquery-public-data.thelook_ecommerce.order_items` oi
+    JOIN `bigquery-public-data.thelook_ecommerce.orders` o
+        ON oi.order_id = o.order_id
+    WHERE oi.status = 'Complete'
+    GROUP BY bulan
+),
+
+perubahan AS (
+    SELECT
+        *,
+        LAG(total_pendapatan) OVER (
+            ORDER BY bulan
+        ) AS pendapatan_bulan_sebelumnya
+    FROM transaksi
+)
+
+SELECT
+    bulan,
+    ROUND(total_pendapatan, 2) AS total_pendapatan,
+    total_transaksi,
+    ROUND(
+        total_pendapatan - pendapatan_bulan_sebelumnya,
+        2
+    ) AS perubahan_pendapatan,
+    ROUND(
+        SAFE_DIVIDE(
+            total_pendapatan - pendapatan_bulan_sebelumnya,
+            pendapatan_bulan_sebelumnya
+        ) * 100,
+        2
+    ) AS persentase_perubahan
+FROM perubahan
+ORDER BY bulan;
