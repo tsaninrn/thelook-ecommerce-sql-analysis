@@ -101,3 +101,19 @@ WHERE oi.status = "Complete"
 GROUP BY p.id, p.name, p.category, p.brand
 ORDER BY jumlah_item_terjual DESC
 LIMIT 10;
+-- =====================================================
+-- 06. Revenue Contribution by Product
+-- =====================================================
+SELECT p.id, p.name, p.category, p.brand, 
+  SUM(oi.sale_price) AS jumlah_pendapatan,
+  COUNT(oi.id) AS jumlah_item_terjual,
+  ROUND(
+  SAFE_DIVIDE(SUM(oi.sale_price),SUM(SUM(oi.sale_price)) OVER())*100,2
+  )AS kontribusi_pendapatan
+FROM bigquery-public-data.thelook_ecommerce.order_items oi
+JOIN bigquery-public-data.thelook_ecommerce.products p
+  ON oi.product_id = p.id
+WHERE oi.status = "Complete"
+GROUP BY p.id, p.name, p.category, p.brand
+ORDER BY jumlah_pendapatan DESC
+LIMIT 10;
