@@ -71,3 +71,20 @@ JOIN bigquery-public-data.thelook_ecommerce.products p
   ON oi.product_id = p.id
 WHERE oi.status = "Complete"
 GROUP BY p.category
+-- =====================================================
+-- 04. Sales Performance by Department
+-- =====================================================
+SELECT p.department, 
+  SUM(oi.sale_price) AS total_pendapatan,
+  COUNT(oi.id) as jumlah_item_terjual,
+  COUNT(DISTINCT oi.order_id) AS jumlah_transaksi,
+  AVG(oi.sale_price) AS rata_rata_harga_item,
+  ROUND(
+    SAFE_DIVIDE(SUM(oi.sale_price),SUM(SUM(oi.sale_price)) OVER())*100 ,2
+  ) as kontribusi_pendapatan
+FROM bigquery-public-data.thelook_ecommerce.order_items oi
+JOIN bigquery-public-data.thelook_ecommerce.products p
+  ON oi.product_id = p.id
+WHERE oi.status = "Complete"
+GROUP BY p.department
+ORDER BY total_pendapatan DESC;
