@@ -55,3 +55,19 @@ SELECT
     ) AS persentase_perubahan
 FROM perubahan
 ORDER BY bulan;
+-- =====================================================
+-- 03. Sales Performance by Category
+-- =====================================================
+SELECT p.category, 
+  SUM(oi.sale_price) AS total_pendapatan,
+  COUNT(oi.id) AS total_item_terjual,
+  COUNT(DISTINCT oi.order_id) AS total_transaksi,
+  ROUND(
+  SAFE_DIVIDE(SUM(oi.sale_price),SUM(SUM(oi.sale_price)) OVER())* 100
+  ,2) AS kontribusi_pendapatan
+  
+FROM bigquery-public-data.thelook_ecommerce.order_items oi
+JOIN bigquery-public-data.thelook_ecommerce.products p
+  ON oi.product_id = p.id
+WHERE oi.status = "Complete"
+GROUP BY p.category
