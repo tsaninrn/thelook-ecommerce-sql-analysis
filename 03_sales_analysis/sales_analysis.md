@@ -290,3 +290,54 @@ Identify products that generate the highest revenue and measure their contributi
 The analysis identifies Canada Goose Men's The Chateau Jacket as the highest-revenue product among the top 10. The findings demonstrate that revenue performance depends not only on sales volume but also on product selling prices. Combining revenue contribution and sales volume provides a more comprehensive basis for product management and merchandising decisions.
 
 **Note:** Revenue values are reported in the dataset's original currency unit. Contribution percentages are calculated against total revenue from all completed product sales, not just the top 10 products. This analysis does not represent net profit.
+# 07. Sales Performance by Brand
+
+## Objective
+
+Analyze sales performance across product brands to identify which brands generate the highest revenue, sales volume, and contribution to overall revenue.
+
+## Business Questions
+
+1. Which brands generate the highest revenue?
+2. Which brands have the highest number of items sold?
+3. What percentage does each brand contribute to total revenue?
+4. Do brands with the highest sales volume also generate the highest revenue?
+
+## Methodology
+
+- Joined `order_items` and `products` using `product_id` and `id`.
+- Filtered transactions with `Complete` status.
+- Calculated total revenue using `SUM(sale_price)`.
+- Counted items sold using `COUNT(oi.id)`.
+- Counted unique transactions using `COUNT(DISTINCT oi.order_id)`.
+- Calculated revenue contribution against total revenue across all brands.
+- Sorted brands by total revenue in descending order.
+- Limited the results to the top 10 brands.
+
+## Key Findings
+
+- **Diesel** ranked first, generating 53,452.06 in revenue and contributing 1.98% of total revenue.
+- **Calvin Klein** ranked second, generating 48,735.96 and recording the highest sales volume among the top 10 brands, with 780 items sold.
+- **Carhartt** ranked third, generating 45,861.50 from 670 items sold.
+- **7 For All Mankind** and **True Religion** generated similar revenue, at 42,253.83 and 42,151.14 respectively.
+- The top 10 brands collectively contributed approximately 15.76% of total revenue.
+
+## Business Insights
+
+- Diesel generates the highest revenue despite having fewer items sold than Calvin Klein and Carhartt.
+- Calvin Klein leads in sales volume among the top 10 brands, but does not generate the highest revenue.
+- Differences in average selling prices help explain the variation between sales volume and revenue.
+- The relatively small combined contribution of the top 10 brands indicates that revenue is spread across a broader range of brands.
+
+## Business Recommendations
+
+- Maintain product availability for brands with strong revenue performance, particularly Diesel, Calvin Klein, and Carhartt.
+- Evaluate both sales volume and revenue when prioritizing brands.
+- Investigate brands with high sales volume but relatively lower revenue to identify pricing or product assortment opportunities.
+- Review brand performance periodically to support purchasing and merchandising decisions.
+
+## Conclusion
+
+Diesel generates the highest revenue among the top 10 brands, while Calvin Klein records the highest number of items sold. This demonstrates that sales volume and revenue are different performance indicators. Evaluating both metrics provides a stronger basis for brand management and merchandising strategies.
+
+**Note:** Revenue values are reported in the dataset's original currency unit. Revenue contribution is calculated against total completed sales across all brands, including products with NULL brand values. This analysis does not represent net profit.
