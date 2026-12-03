@@ -117,3 +117,20 @@ WHERE oi.status = "Complete"
 GROUP BY p.id, p.name, p.category, p.brand
 ORDER BY jumlah_pendapatan DESC
 LIMIT 10;
+-- =====================================================
+-- 07. Sales Performance by Brand
+-- =====================================================
+SELECT p.brand,
+  SUM(oi.sale_price) AS total_pendapatan,
+  COUNT(oi.id) AS total_item_terjual,
+  COUNT(DISTINCT oi.order_id) AS total_transaksi,
+  ROUND(
+    SAFE_DIVIDE(SUM(oi.sale_price),SUM(SUM(oi.sale_price)) OVER())*100,2
+  ) AS kontribusi_pendapatan
+FROM bigquery-public-data.thelook_ecommerce.order_items oi
+JOIN bigquery-public-data.thelook_ecommerce.products p
+  ON oi.product_id = p.id
+WHERE oi.status = "Complete"
+GROUP BY p.brand
+ORDER BY total_pendapatan DESC
+LIMIT 10;
