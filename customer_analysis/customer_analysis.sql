@@ -116,3 +116,31 @@ WHERE oi.status = 'Complete'
 
 GROUP BY kelompok_usia
 ORDER BY total_pendapatan DESC;
+
+ringkasan AS (
+    SELECT
+        kategori_pelanggan,
+        COUNT(user_id) AS total_pelanggan,
+        SUM(total_transaksi) AS total_transaksi
+    FROM klasifikasi_pelanggan
+    GROUP BY kategori_pelanggan
+)
+
+SELECT
+    kategori_pelanggan,
+    total_pelanggan,
+    total_transaksi,
+
+    ROUND(
+        SAFE_DIVIDE(total_transaksi, total_pelanggan), 2
+    ) AS avg_transaksi_per_pelanggan,
+
+    ROUND(
+        SAFE_DIVIDE(
+            total_pelanggan,
+            SUM(total_pelanggan) OVER ()
+        ) * 100, 2
+    ) AS kontribusi_pelanggan
+
+FROM ringkasan
+ORDER BY total_pelanggan DESC;
