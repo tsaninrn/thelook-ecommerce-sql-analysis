@@ -55,3 +55,48 @@ Further analysis is needed to identify the proportion of repeat customers, under
 - Analyze one-time and repeat customers to understand customer retention.
 - Identify high-value customers based on their purchasing activity.
 - Develop customer retention strategies to encourage repeat purchases.
+- # 02. Customer Geographic Analysis
+
+## Objective
+
+Analyze customer distribution and purchasing performance across countries to identify the largest markets and their contribution to total revenue.
+
+## Business Questions
+
+1. Which countries have the highest number of customers?
+2. Which countries generate the highest revenue?
+3. What is the average spending per customer in each country?
+4. How much does each country contribute to total revenue?
+
+## Tables Used
+
+- `users`: `id`, `country`
+- `order_items`: `user_id`, `order_id`, `sale_price`, `status`
+
+## Data Rules
+
+- Only transactions with `Complete` status are included.
+- Customers are counted using distinct `user_id`.
+- Transactions are counted using distinct `order_id`.
+- Revenue is calculated using `SUM(sale_price)`.
+- Average spending per customer = total revenue / total customers.
+- Revenue contribution = country revenue / total revenue × 100%.
+
+## Key Findings
+
+- China has the largest customer base with **9,435 customers** and generates **928,894.18** in revenue, contributing **33.66%**.
+- United States ranks second with **6,224 customers**, generating **620,873.88** in revenue or **22.50%**.
+- Brasil ranks third with **3,942 customers** and contributes **13.82%** of total revenue.
+- The top three countries contribute approximately **69.98%** of total revenue.
+- Average spending per customer is relatively close among the countries with larger customer bases. South Korea has the highest average among these markets at **103.50**, while Brasil has **96.74**.
+- Poland and Colombia have relatively small customer bases, so their average spending figures should be interpreted cautiously.
+
+## Business Insights
+
+Revenue is concentrated in three major markets: China, United States, and Brasil. These countries represent the primary customer markets and should receive attention in customer retention and marketing strategies.
+
+Other countries may offer opportunities for expansion. However, decisions should consider customer volume and purchasing behavior rather than average spending alone.
+
+## Conclusion
+
+China is the largest market by both customer count and revenue contribution. The top three countries account for nearly 70% of total revenue, indicating that geographic market performance is concentrated in a small number of countries.
