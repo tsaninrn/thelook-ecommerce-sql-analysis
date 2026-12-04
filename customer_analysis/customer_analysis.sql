@@ -74,3 +74,45 @@ kontribusi AS (
 SELECT *
 FROM kontribusi
 ORDER BY total_pendapatan DESC;
+-- =====================================================
+-- 03. CUSTOMER DEMOGRAPHIC ANALYSIS
+-- Objective:
+-- Analyze customer purchasing performance by age group
+-- =====================================================
+
+SELECT
+    CASE
+        WHEN u.age BETWEEN 18 AND 24 THEN '18-24'
+        WHEN u.age BETWEEN 25 AND 34 THEN '25-34'
+        WHEN u.age BETWEEN 35 AND 44 THEN '35-44'
+        WHEN u.age BETWEEN 45 AND 54 THEN '45-54'
+        WHEN u.age >= 55 THEN '55+'
+        ELSE 'Other / Unknown'
+    END AS kelompok_usia,
+
+    COUNT(DISTINCT oi.user_id) AS total_pelanggan,
+    COUNT(DISTINCT oi.order_id) AS total_transaksi,
+    SUM(oi.sale_price) AS total_pendapatan,
+
+    ROUND(
+        SAFE_DIVIDE(
+            SUM(oi.sale_price),
+            COUNT(DISTINCT oi.user_id)
+        ), 2
+    ) AS avg_belanja_per_pelanggan,
+
+    ROUND(
+        SAFE_DIVIDE(
+            SUM(oi.sale_price),
+            SUM(SUM(oi.sale_price)) OVER ()
+        ) * 100, 2
+    ) AS kontribusi_pendapatan
+
+FROM `bigquery-public-data.thelook_ecommerce.users` u
+JOIN `bigquery-public-data.thelook_ecommerce.order_items` oi
+    ON u.id = oi.user_id
+
+WHERE oi.status = 'Complete'
+
+GROUP BY kelompok_usia
+ORDER BY total_pendapatan DESC;
