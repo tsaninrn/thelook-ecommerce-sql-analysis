@@ -99,4 +99,47 @@ Other countries may offer opportunities for expansion. However, decisions should
 
 ## Conclusion
 
-China is the largest market by both customer count and revenue contribution. The top three countries account for nearly 70% of total revenue, indicating that geographic market performance is concentrated in a small number of countries.
+China is the largest market by both customer count and revenue contribution. The top three countries account for nearly 70% of total revenue, indicating that geographic market performance is concentrated in a small number of countries. # 03. Customer Demographic Analysis
+
+## Objective
+
+Analyze customer purchasing performance by age group to identify the largest customer segments and their revenue contribution.
+
+## Business Questions
+
+1. Which age group has the most customers?
+2. Which age group generates the highest revenue?
+3. What is the average spending per customer in each age group?
+4. How much does each age group contribute to total revenue?
+
+## Tables Used
+
+- `users`: `id`, `age`
+- `order_items`: `user_id`, `order_id`, `sale_price`, `status`
+
+## Age Group Classification
+
+- 18–24
+- 25–34
+- 35–44
+- 45–54
+- 55+
+- Other / Unknown
+
+## Data Rules
+
+- Only transactions with `Complete` status are included.
+- Customers are counted using distinct `user_id`.
+- Transactions are counted using distinct `order_id`.
+- Revenue is calculated using `SUM(sale_price)`.
+- Average spending per customer = total revenue / total customers.
+- Revenue contribution = age group revenue / total revenue × 100%.
+
+## Key Findings
+
+- The 55+ age group has the largest customer base with **7,549 customers** and generates **753,800.70** in revenue, contributing **27.32%**.
+- The 35–44 age group generates **468,624.27** in revenue, contributing **16.98%**.
+- The 25–34 age group contributes **16.85%**, slightly below the 35–44 group.
+- The 18–24 age group has the smallest customer base among the defined age groups, with **3,305 customers**.
+- Average spending per customer is relatively similar across age groups, ranging from **97.58 to 100.87**.
+- The Other / Unknown group contributes
