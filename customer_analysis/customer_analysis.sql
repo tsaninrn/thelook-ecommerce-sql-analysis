@@ -34,3 +34,43 @@ rata_rata AS (
 
 SELECT *
 FROM rata_rata;
+-- =====================================================
+-- 02. CUSTOMER GEOGRAPHIC ANALYSIS
+-- Objective:
+-- Analyze customer distribution and revenue by country
+-- =====================================================
+
+WITH transaksi AS (
+    SELECT
+        u.country,
+        COUNT(DISTINCT oi.user_id) AS total_pelanggan,
+        COUNT(DISTINCT oi.order_id) AS total_transaksi,
+        SUM(oi.sale_price) AS total_pendapatan
+    FROM `bigquery-public-data.thelook_ecommerce.users` u
+    JOIN `bigquery-public-data.thelook_ecommerce.order_items` oi
+        ON u.id = oi.user_id
+    WHERE oi.status = 'Complete'
+    GROUP BY u.country
+),
+
+kontribusi AS (
+    SELECT
+        *,
+        ROUND(
+            SAFE_DIVIDE(total_pendapatan, total_pelanggan),
+            2
+        ) AS avg_belanja_per_pelanggan,
+
+        ROUND(
+            SAFE_DIVIDE(
+                total_pendapatan,
+                SUM(total_pendapatan) OVER ()
+            ) * 100,
+            2
+        ) AS kontribusi_pendapatan
+    FROM transaksi
+)
+
+SELECT *
+FROM kontribusi
+ORDER BY total_pendapatan DESC;
