@@ -138,6 +138,53 @@ Analyze customer purchasing performance by age group to identify the largest cus
 ## Key Findings
 
 - The 55+ age group has the largest customer base with **7,549 customers** and generates **753,800.70** in revenue, contributing **27.32%**.
+- # 04. Customer Purchase Behavior Analysis
+
+## Objective
+
+Analyze customer purchase frequency to identify one-time and repeat customers and understand customer purchasing behavior.
+
+## Business Questions
+
+1. How many customers make only one purchase?
+2. How many customers make repeat purchases?
+3. What is the average number of transactions per customer in each group?
+4. What percentage of customers belong to each group?
+
+## Tables Used
+
+- `order_items`: `user_id`, `order_id`, `status`
+
+## Customer Classification
+
+- **One-Time:** Customers with exactly one completed transaction.
+- **Repeat:** Customers with more than one completed transaction.
+
+## Data Rules
+
+- Only transactions with `Complete` status are included.
+- Transactions are counted using distinct `order_id`.
+- Each customer is counted once.
+- Average transactions per customer = total transactions / total customers.
+- Customer contribution = customers in each category / total customers × 100%.
+
+## Key Findings
+
+- One-Time customers account for **24,385 customers (87.81%)**.
+- Repeat customers account for **3,386 customers (12.19%)**.
+- One-Time customers generate **24,385 transactions**.
+- Repeat customers generate **7,144 transactions**, with an average of **2.11 transactions per customer**.
+- Repeat customers represent approximately **22.66% of all completed transactions**, despite accounting for only 12.19% of customers.
+
+## Business Insights
+
+The high proportion of One-Time customers indicates an opportunity to improve customer retention and encourage repeat purchases.
+
+Potential strategies include loyalty programs, post-purchase promotions, personalized product recommendations, and reactivation campaigns.
+
+## Conclusion
+
+Most customers make only one completed purchase. Increasing the proportion of repeat customers could help improve transaction frequency and strengthen long-term customer relationships.
 - The 35–44 age group generates **468,624.27** in revenue, contributing **16.98%**.
 - The 25–34 age group contributes **16.85%**, slightly below the 35–44 group.
 - The 18–24 age group has the smallest customer base among the defined age groups, with **3,305 customers**.
